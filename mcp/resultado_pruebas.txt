@@ -1,0 +1,76 @@
+
+> mcp-patitas@1.0.0 probar
+> node scripts/probar.js
+
+Herramientas (10): buscar_mascota, disponibilidad, agendar_cita, cancelar_cita, historial_vacunas, vacunas_proximas, vacunas_vencidas, consultar_citas, solicitudes_recientes, indicadores
+
+OK    buscar_mascota por nombre
+      → { "resultados": 1, "mascotas": [ { "mascota_id": "M-003", "mascota": "Rocky", "especie": "perro", "raza": "Labrador", "fecha_nacimiento": "2022-01-15", "edad_meses": 58, "dueno_id": 3, "dueno": "Paula Vélez", "documento_
+OK    buscar_mascota por documento
+      → { "resultados": 2, "mascotas": [ { "mascota_id": "M-006", "mascota": "Canela", "especie": "perro", "raza": "Golden Retriever", "fecha_nacimiento": "2022-12-10", "edad_meses": 47, "dueno_id": 6, "dueno": "Valentina Ríos",
+OK    buscar_mascota sin resultados
+      → No encontré mascotas que coincidan con "Godzilla".
+OK    buscar_mascota con 1 carácter (zod)
+      → MCP error -32602: Input validation error: Invalid arguments for tool buscar_mascota: Escribe al menos 2 caracteres at texto
+OK    buscar_mascota no expone dirección
+      → { "resultados": 1, "mascotas": [ { "mascota_id": "M-001", "mascota": "Luna", "especie": "perro", "raza": "Criollo", "fecha_nacimiento": "2025-08-10", "edad_meses": 15, "dueno_id": 1, "dueno": "Carolina Díaz", "documento_
+OK    disponibilidad del martes
+      → { "fecha": "2026-12-22", "franjas_libres": 20, "horarios": [ { "hora": "08:00", "cupos_libres": 2, "veterinarios_libres": [ "Dra. Sofía Restrepo", "Dr. Mateo Cárdenas" ] }, { "hora": "08:30", "cupos_libres": 1, "veterina
+OK    disponibilidad con fecha inexistente (zod)
+      → MCP error -32602: Input validation error: Invalid arguments for tool disponibilidad: Esa fecha no existe en el calendario at fecha
+OK    disponibilidad con fecha pasada
+      → La fecha 2025-01-10 ya pasó (hoy es 2026-12-09).
+OK    agendar_cita libre
+      → { "ok": true, "cita": { "id": 128, "hora": "16:00", "fecha": "2026-12-22", "motivo": "Control de peso", "mascota": "Lola", "radicado": "PAT-2026-00006", "mascota_id": "M-013", "veterinario": "Dra. Sofía Restrepo" }, "men
+OK    agendar_cita 2.º veterinario misma hora
+      → { "ok": true, "cita": { "id": 130, "hora": "16:00", "fecha": "2026-12-22", "motivo": "Vacunación", "mascota": "Oliver", "radicado": "PAT-2026-00007", "mascota_id": "M-014", "veterinario": "Dr. Mateo Cárdenas" }, "mensaje
+OK    agendar_cita 3.ª en franja llena → ocupado
+      → El horario 22/12/2026 16:00 ya está ocupado. Horarios libres ese día: 08:00, 08:30, 09:00, 09:30, 10:00, 10:30.
+OK    agendar_cita hora 9:15 (zod)
+      → MCP error -32602: Input validation error: Invalid arguments for tool agendar_cita: La hora debe ser HH:MM en franjas de 30 minutos, por ejemplo 09:00 o 14:30 at hora
+OK    agendar_cita código inválido (zod)
+      → MCP error -32602: Input validation error: Invalid arguments for tool agendar_cita: El código de mascota tiene la forma M-001. Si no lo sabes, usa primero buscar_mascota at mascota_id
+OK    agendar_cita mascota inexistente
+      → No encontré la mascota M-999.
+OK    agendar_cita 19:00 fuera de horario
+      → Ese horario está fuera de atención. Las citas van de 8:00 a 17:30 (la última termina a las 18:00).
+OK    historial_vacunas por nombre
+      → { "mascota": { "mascota_id": "M-006", "mascota": "Canela", "especie": "perro", "dueno": "Valentina Ríos" }, "proximas_dosis": [ { "vacuna": "rabia", "siguiente": "refuerzo anual", "proxima_dosis": "2026-12-16", "dias_res
+OK    historial_vacunas inexistente
+      → No encontré la mascota "Godzilla". Usa buscar_mascota para ver opciones.
+OK    vacunas_proximas 7 días
+      → { "dias": 7, "total": 3, "vacunas": [ { "mascota_id": "M-030", "mascota": "Cleo", "especie": "gato", "vacuna": "triple_felina", "siguiente": "refuerzo anual", "proxima_dosis": "2026-12-10", "dias_restantes": 1, "dueno": 
+OK    vacunas_proximas 200 días (zod)
+      → MCP error -32602: Input validation error: Invalid arguments for tool vacunas_proximas: Máximo 90 días at dias
+OK    vacunas_vencidas este mes
+      → { "alcance": "vencidas este mes", "hoy": "2026-12-09", "total_vacunas": 7, "mascotas": 7, "vencidas": [ { "mascota_id": "M-008", "mascota": "Max", "especie": "perro", "vacuna": "rabia", "siguiente": "refuerzo anual", "de
+OK    vacunas_vencidas todas
+      → { "alcance": "todas las vencidas", "hoy": "2026-12-09", "total_vacunas": 20, "mascotas": 15, "vencidas": [ { "mascota_id": "M-008", "mascota": "Max", "especie": "perro", "vacuna": "rabia", "siguiente": "refuerzo anual", 
+OK    vacunas_vencidas mes inválido (zod)
+      → MCP error -32602: Input validation error: Invalid arguments for tool vacunas_vencidas: El mes debe tener formato AAAA-MM, por ejemplo 2026-12 at mes
+OK    indicadores
+      → { "vacunas": { "al_dia": 17, "mascotas": 32, "vencidas": 15, "porcentaje_al_dia": 53.1 }, "generado_en": "2026-12-09 11:41", "solicitudes": { "total": 0, "escaladas": 0, "rechazadas": 0 }, "inasistencia": { "inasistencia
+OK    consultar_citas de la mascota recién agendada
+      → { "total": 3, "citas": [ { "id_cita": 128, "radicado": "PAT-2026-00006", "mascota_id": "M-013", "mascota": "Lola", "dueno": "Isabel Montoya", "veterinario": "Dra. Sofía Restrepo", "fecha": "2026-12-22", "hora": "16:00", 
+OK    consultar_citas por fecha
+      → { "total": 3, "citas": [ { "id_cita": 116, "radicado": null, "mascota_id": "M-031", "mascota": "Hachi", "dueno": "Sebastián Muñoz", "veterinario": "Dr. Mateo Cárdenas", "fecha": "2026-12-22", "hora": "08:30", "motivo": "
+OK    consultar_citas sin filtros (próximas)
+      → { "total": 21, "citas": [ { "id_cita": 119, "radicado": null, "mascota_id": "M-007", "mascota": "Simón", "dueno": "Valentina Ríos", "veterinario": "Dra. Sofía Restrepo", "fecha": "2026-12-10", "hora": "09:00", "motivo": 
+OK    consultar_citas fecha inválida (zod)
+      → MCP error -32602: Input validation error: Invalid arguments for tool consultar_citas: La fecha debe tener formato AAAA-MM-DD, por ejemplo 2026-12-15 at fecha Esa fecha no existe en el calendario at fecha
+OK    solicitudes_recientes
+      → Aún no han llegado solicitudes por Telegram.
+OK    solicitudes_recientes estado inválido (zod)
+      → MCP error -32602: Input validation error: Invalid arguments for tool solicitudes_recientes: Invalid enum value. Expected 'recibida' | 'resuelta' | 'escalada' | 'rechazada', received 'borrada' at estado
+OK    cancelar_cita 128
+      → { "ok": true, "mensaje": "Cita 128 de Lola (22/12/2026 16:00) cancelada. El horario quedó libre." }
+OK    cancelar_cita 128 otra vez
+      → La cita 128 ya estaba cancelada.
+OK    cancelar_cita 130
+      → { "ok": true, "mensaje": "Cita 130 de Oliver (22/12/2026 16:00) cancelada. El horario quedó libre." }
+OK    cancelar_cita 130 otra vez
+      → La cita 130 ya estaba cancelada.
+OK    cancelar_cita id negativo (zod)
+      → MCP error -32602: Input validation error: Invalid arguments for tool cancelar_cita: Debe ser mayor que 0 at id_cita
+
+Resultado: 34 OK, 0 fallas

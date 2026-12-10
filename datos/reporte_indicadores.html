@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indicadores · Clínica Veterinaria Patitas</title>
+<style>
+:root{--bg:#fff;--surface:#fff;--text:#191919;--muted:#666;--line:#e6e6e6;--serie:#257de0;--good:#0aac23;--crit:#dc3c3d;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--surface:#191919;--text:#efefef;--muted:#9c9c9c;--line:#333;--serie:#338ced;--good:#0aac23;--crit:#eb6263}}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 20px 48px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:32px 0 8px}
+.sub{color:var(--muted);margin:0 0 24px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .n{font-size:30px;font-weight:600;font-variant-numeric:tabular-nums}
+.tile .l{color:var(--muted);font-size:13px}
+.chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);margin-left:4px}
+svg{width:100%;height:auto;display:block}
+.bar path{fill:var(--serie)}.bar:hover path,.bar:focus path{opacity:.8}.bar{outline:none;cursor:default}
+.grid{stroke:var(--line);stroke-width:1}.eje{fill:var(--muted);font-size:11px}
+#tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:13px;box-shadow:0 2px 8px #0002;display:none;max-width:280px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:500}
+details{margin-top:12px}summary{cursor:pointer;color:var(--muted)}
+.nota{color:var(--muted);font-size:13px}
+</style></head><body><main>
+<h1>Indicadores · Clínica Veterinaria Patitas</h1>
+<p class="sub">Generado el 2026-12-09 11:42 (hora de Colombia) desde la base de datos. Datos ficticios.</p>
+
+<div class="tiles">
+  <div class="tile"><div class="n">11.5</div><div class="l">Citas por semana (promedio de 8 semanas)</div></div>
+  <div class="tile"><div class="n">19.1 %</div><div class="l">Inasistencia (18 de 94 citas cerradas)</div></div>
+  <div class="tile"><div class="n">17 / 15</div><div class="l">Mascotas con vacunas al día / vencidas (53.1 % al día)</div></div>
+  <div class="tile"><div class="n">75</div><div class="l">Recordatorios enviados (64 de citas · 11 de vacunas)</div></div>
+</div>
+
+<h2>1 · Citas por semana</h2>
+<p class="nota">Citas no canceladas, semana que empieza el lunes indicado. Pasa el cursor por una barra para ver el detalle.</p>
+<svg viewBox="0 0 640 220" role="img" aria-label="Citas por semana"><line x1="32" x2="640" y1="192" y2="192" class="grid"/><text x="26" y="196" class="eje" text-anchor="end">0</text><line x1="32" x2="640" y1="104" y2="104" class="grid"/><text x="26" y="108" class="eje" text-anchor="end">8</text><line x1="32" x2="640" y1="16" y2="16" class="grid"/><text x="26" y="20" class="eje" text-anchor="end">16</text><g class="bar" tabindex="0" data-tip="Semana del 19/10: 13 citas · 12 atendidas · 1 inasistencias · 0 pendientes"><rect x="32" y="16" width="60.8" height="176" fill="transparent"/>
+    <path d="M38,192 V53 Q38,49 42,49 H82.8 Q86.8,49 86.8,53 V192 Z"/><text x="62.4" y="212" class="eje" text-anchor="middle">19/10</text></g><g class="bar" tabindex="0" data-tip="Semana del 26/10: 9 citas · 8 atendidas · 1 inasistencias · 0 pendientes"><rect x="92.8" y="16" width="60.8" height="176" fill="transparent"/>
+    <path d="M98.8,192 V97 Q98.8,93 102.8,93 H143.6 Q147.6,93 147.6,97 V192 Z"/><text x="123.19999999999999" y="212" class="eje" text-anchor="middle">26/10</text></g><g class="bar" tabindex="0" data-tip="Semana del 02/11: 9 citas · 6 atendidas · 3 inasistencias · 0 pendientes"><rect x="153.6" y="16" width="60.8" height="176" fill="transparent"/>
+    <path d="M159.6,192 V97 Q159.6,93 163.6,93 H204.39999999999998 Q208.39999999999998,93 208.39999999999998,97 V192 Z"/><text x="184" y="212" class="eje" text-anchor="middle">02/11</text></g><g class="bar" tabindex="0" data-tip="Semana del 09/11: 10 citas · 10 atendidas · 0 inasistencias · 0 pendientes"><rect x="214.39999999999998" y="16" width="60.8" height="176" fill="transparent"/>
+    <path d="M220.39999999999998,192 V86 Q220.39999999999998,82 224.39999999999998,82 H265.2 Q269.2,82 269.2,86 V192 Z"/><text x="244.79999999999998" y="212" class="eje" text-anchor="middle">09/11</text></g><g class="bar" tabindex="0" data-tip="Semana del 16/11: 11 citas · 7 atendidas · 4 inasistencias · 0 pendientes"><rect x="275.2" y="16" width="60.8" height="176" fill="transparent"/>
+    <path d="M281.2,192 V75 Q281.2,71 285.2,71 H326 Q330,71 330,75 V192 Z"/><text x="305.59999999999997" y="212" class="eje" text-anchor="middle">16/11</text></g><g class="bar" tabindex="0" data-tip="Semana del 23/11: 13 citas · 11 atendidas · 2 inasistencias · 0 pendientes"><rect x="336" y="16" width="60.8" height="176" fill="transparent"/>
+    <path d="M342,192 V53 Q342,49 346,49 H386.8 Q390.8,49 390.8,53 V192 Z"/><text x="366.4" y="212" class="eje" text-anchor="middle">23/11</text></g><g class="bar" tabindex="0" data-tip="Semana del 30/11: 16 citas · 13 atendidas · 3 inasistencias · 0 pendientes"><rect x="396.79999999999995" y="16" width="60.8" height="176" fill="transparent"/>
+    <path d="M402.79999999999995,192 V20 Q402.79999999999995,16 406.79999999999995,16 H447.59999999999997 Q451.59999999999997,16 451.59999999999997,20 V192 Z"/><text x="427.19999999999993" y="212" class="eje" text-anchor="middle">30/11</text></g><g class="bar" tabindex="0" data-tip="Semana del 07/12: 11 citas · 4 atendidas · 0 inasistencias · 7 pendientes"><rect x="457.59999999999997" y="16" width="60.8" height="176" fill="transparent"/>
+    <path d="M463.59999999999997,192 V75 Q463.59999999999997,71 467.59999999999997,71 H508.4 Q512.4,71 512.4,75 V192 Z"/><text x="487.99999999999994" y="212" class="eje" text-anchor="middle">07/12</text></g><g class="bar" tabindex="0" data-tip="Semana del 14/12: 7 citas · 0 atendidas · 0 inasistencias · 7 pendientes"><rect x="518.4" y="16" width="60.8" height="176" fill="transparent"/>
+    <path d="M524.4,192 V119 Q524.4,115 528.4,115 H569.1999999999999 Q573.1999999999999,115 573.1999999999999,119 V192 Z"/><text x="548.8" y="212" class="eje" text-anchor="middle">14/12</text></g><g class="bar" tabindex="0" data-tip="Semana del 21/12: 5 citas · 0 atendidas · 0 inasistencias · 5 pendientes"><rect x="579.1999999999999" y="16" width="60.8" height="176" fill="transparent"/>
+    <path d="M585.1999999999999,192 V141 Q585.1999999999999,137 589.1999999999999,137 H629.9999999999999 Q633.9999999999999,137 633.9999999999999,141 V192 Z"/><text x="609.5999999999999" y="212" class="eje" text-anchor="middle">21/12</text></g></svg>
+<details><summary>Ver tabla</summary><table><tr><th>Semana</th><th>Citas</th><th>Atendidas</th><th>Inasistencias</th><th>Canceladas</th><th>Pendientes</th></tr>
+<tr><td>2026-10-19</td><td>13</td><td>12</td><td>1</td><td>2</td><td>0</td></tr><tr><td>2026-10-26</td><td>9</td><td>8</td><td>1</td><td>0</td><td>0</td></tr><tr><td>2026-11-02</td><td>9</td><td>6</td><td>3</td><td>1</td><td>0</td></tr><tr><td>2026-11-09</td><td>10</td><td>10</td><td>0</td><td>0</td><td>0</td></tr><tr><td>2026-11-16</td><td>11</td><td>7</td><td>4</td><td>2</td><td>0</td></tr><tr><td>2026-11-23</td><td>13</td><td>11</td><td>2</td><td>0</td><td>0</td></tr><tr><td>2026-11-30</td><td>16</td><td>13</td><td>3</td><td>1</td><td>0</td></tr><tr><td>2026-12-07</td><td>11</td><td>4</td><td>0</td><td>0</td><td>7</td></tr><tr><td>2026-12-14</td><td>7</td><td>0</td><td>0</td><td>0</td><td>7</td></tr><tr><td>2026-12-21</td><td>5</td><td>0</td><td>0</td><td>2</td><td>5</td></tr>
+</table></details>
+
+<h2>2 · Porcentaje de inasistencia</h2>
+<table><tr><th>Citas cerradas</th><th>Inasistencias</th><th>% inasistencia</th></tr>
+<tr><td>94</td><td>18</td><td>19.1 %</td></tr></table>
+<p class="nota">Inasistencias ÷ (atendidas + inasistencias). Las canceladas no cuentan porque el dueño avisó.</p>
+
+<h2>3 · Mascotas con vacunas al día frente a vencidas</h2>
+<table><tr><th>Mascotas</th><th>Al día <span class="chip">✓</span></th><th>Vencidas <span class="chip">!</span></th><th>% al día</th></tr>
+<tr><td>32</td><td>17</td><td>15</td><td>53.1 %</td></tr></table>
+<p class="nota">Una mascota está vencida si al menos una vacuna de su plan debió aplicarse antes de hoy.</p>
+
+<h2>4 · Recordatorios enviados</h2>
+<table><tr><th>Tipo</th><th>Enviados</th><th>Fallidos</th><th>Sin Telegram</th></tr>
+<tr><td>Cita (24 h antes)</td><td>64</td><td>0</td><td>11</td></tr><tr><td>Vacuna (7 días antes)</td><td>11</td><td>0</td><td>0</td></tr>
+</table>
+
+<h2>Solicitudes por Telegram</h2>
+<table><tr><th>Total</th><th>Escaladas a una persona</th><th>Rechazadas por validación</th></tr>
+<tr><td>0</td><td>0</td><td>0</td></tr></table>
+<div id="tip" role="tooltip"></div>
+</main>
+<script>
+const tip=document.getElementById('tip');
+document.querySelectorAll('.bar').forEach(b=>{
+  const show=(x,y)=>{tip.textContent=b.dataset.tip;tip.style.display='block';tip.style.left=Math.min(x+12,innerWidth-300)+'px';tip.style.top=(y+12)+'px'};
+  b.addEventListener('mousemove',e=>show(e.clientX,e.clientY));
+  b.addEventListener('focus',()=>{const r=b.getBoundingClientRect();show(r.left,r.top)});
+  b.addEventListener('mouseleave',()=>tip.style.display='none');b.addEventListener('blur',()=>tip.style.display='none');
+});
+</script></body></html>

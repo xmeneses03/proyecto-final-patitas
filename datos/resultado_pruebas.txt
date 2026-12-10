@@ -1,0 +1,31 @@
+  1 | OK        | Vincular Telegram con teléfono equivocado se rechaza                            | No pude verificar tus datos. Revisa el documento y los últimos 4 dígitos del teléfono registrado
+  2 | OK        | Vincular Telegram con documento + últimos 4 dígitos                             | ¡Hola, Valentina! Tu Telegram quedó vinculado. Mascotas registradas: Canela (M-006), Simón (M-0
+  3 | OK        | La solicitud recibe un radicado PAT-AAAA-NNNNN                                  | PAT-2026-00001
+  4 | OK        | Agendar cita por Telegram en horario libre                                      | Cita agendada para Canela el 22/12/2026 a las 11:00 con Dra. Sofía Restrepo. Radicado PAT-2026-0000
+  5 | OK        | Mismo horario y misma mascota otra vez: rechazado                               | Canela ya tiene una cita a esa hora.
+  6 | OK        | Segunda mascota a la misma hora: toma el otro veterinario                       | Cita agendada para Simón el 22/12/2026 a las 11:00 con Dr. Mateo Cárdenas. Radicado PAT-2026-00003
+  7 | OK        | Tercera cita en la franja (2 veterinarios ocupados): rechazada con alternativas | El horario 22/12/2026 11:00 ya está ocupado. Horarios libres ese día: 08:00, 08:30, 09:00, 09:30, 
+  8 | OK        | Domingo: rechazado                                                              | Los domingos no atendemos. Horario: lunes a sábado de 8:00 a 18:00.
+  9 | OK        | Fuera de horario (19:00): rechazado                                             | Ese horario está fuera de atención. Las citas van de 8:00 a 17:30 (la última termina a las 18:00)
+ 10 | OK        | Hora que no es franja de 30 min (9:15): rechazada                               | Las citas son en franjas de 30 minutos: usa horas en punto o y media (ej. 9:00 o 9:30).
+ 11 | OK        | Fecha pasada: rechazada                                                         | Esa fecha y hora ya pasaron. Elige un horario futuro.
+ 12 | OK        | Motivo vacío: rechazado                                                         | Indica el motivo de la cita (mínimo 3 caracteres).
+ 13 | OK        | Mascota de otro dueño (Luna) desde este chat: rechazada                         | No encontré a "Luna" entre tus mascotas registradas. Si es nueva, regístrala en la clínica.
+ 14 | OK        | mis_mascotas solo devuelve las mascotas del chat                                | [{"raza": "Golden Retriever", "nombre": "Canela", "especie": "perro", "vacunas": [{"estado": "al_dia
+ 15 | OK        | Chat no vinculado no ve mascotas                                                | 
+ 16 | OK        | Cancelar cita propia por Telegram                                               | Cita 127 de Canela (22/12/2026 15:00) cancelada. El horario quedó libre.
+ 17 | OK        | Cancelar cita de otro dueño por Telegram: rechazado                             | No encontré la cita 1.
+ 18 | OK        | Canela (refuerzo en 7 días) aparece para recordatorio con chat vinculado        | 
+ 19 | OK        | Después de enviarlo no se repite                                                | 
+ 20 | OK        | Cita de mañana de Simón aparece para recordatorio de 24 h                       | 
+ 21 | OK        | n8n NO puede leer la tabla duenos                                               | permission denied for table duenos
+ 22 | OK        | n8n NO puede borrar citas                                                       | permission denied for table citas
+ 23 | OK        | buscar_mascota por nombre devuelve teléfono enmascarado                         | Rocky / Paula Vélez / ******8899
+ 24 | OK        | buscar_mascota por documento del dueño                                          | Canela, Simón
+ 25 | OK        | disponibilidad del martes devuelve franjas                                      | 19 franjas
+ 26 | OK        | Criterio: vacunas vencidas este mes                                             | Rocky (rabia), Nube (rabia), Mía (rabia), Coco (rabia), Max (rabia), Zeus (rabia), Hachi (rabia)
+ 27 | OK        | indicadores() devuelve los 4 indicadores                                        | {"vacunas": {"al_dia": 17, "mascotas": 32, "vencidas": 15, "porcentaje_al_dia": 53.1}, "generado_en"
+ 28 | OK        | MCP NO puede leer direcciones ni teléfonos                                      | permission denied for table duenos
+ 29 | OK        | MCP NO puede modificar tablas directamente                                      | permission denied for table citas
+ 30 | OK        | Texto con inyección SQL en buscar_mascota no rompe nada                         | 0 resultados
+ 30 |      0

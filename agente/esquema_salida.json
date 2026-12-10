@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "properties": {
+    "intencion": {
+      "type": "string",
+      "enum": ["agendar", "cancelar", "consultar_citas", "vacunas", "faq", "urgencia", "consulta_medica", "otro"]
+    },
+    "prioridad": { "type": "string", "enum": ["alta", "media", "baja"] },
+    "urgencia": { "type": "boolean" },
+    "escalar": { "type": "boolean" },
+    "motivo_escalamiento": { "type": "string" },
+    "confianza": { "type": "number", "minimum": 0, "maximum": 1 },
+    "accion_realizada": {
+      "type": "string",
+      "enum": ["ninguna", "cita_agendada", "cita_cancelada", "informacion_entregada", "pide_datos"]
+    },
+    "datos_cita": {
+      "type": "object",
+      "properties": {
+        "mascota": { "type": "string" },
+        "fecha": { "type": "string" },
+        "hora": { "type": "string" },
+        "motivo": { "type": "string" },
+        "cita_id": { "type": "integer" }
+      }
+    },
+    "respuesta_usuario": { "type": "string" }
+  },
+  "required": ["intencion", "prioridad", "urgencia", "escalar", "motivo_escalamiento", "confianza", "accion_realizada", "respuesta_usuario"]
+}

@@ -1,0 +1,14 @@
+# Secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.crt
+*.key
+docker-compose.yml
+
+# Dependencias y basura
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

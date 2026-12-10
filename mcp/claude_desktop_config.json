@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "clinica-patitas": {
+      "command": "node",
+      "args": ["C:\\Users\\TU_USUARIO\\proyectos\\patitas\\mcp\\src\\index.js"]
+    }
+  }
+}

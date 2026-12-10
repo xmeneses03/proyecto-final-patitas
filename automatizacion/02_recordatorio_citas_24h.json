@@ -1,0 +1,278 @@
+{
+  "name": "Patitas · 2 Recordatorio de citas 24 h",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "968ff55a-3dcd-459b-975b-75d313549ecc",
+      "name": "Cada hora",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "43132ba0-7565-47b5-a544-0051504fc644",
+      "name": "Probar ahora",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select * from clinica.citas_por_recordar()",
+        "options": {}
+      },
+      "id": "1d71db65-03fd-41e1-a1b0-e329a591c988",
+      "name": "Citas por recordar",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        240,
+        100
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "REEMPLAZAR",
+          "name": "Supabase n8n_patitas"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "72a61a9c-57f3-4bd9-9fab-1810c3605dc9",
+              "leftValue": "={{ $json.chat_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "number",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "7ec276d9-728c-4d9f-8472-b54d92a9ea7d",
+      "name": "¿Tiene Telegram?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $json.chat_id }}",
+        "text": "=🐾 Recordatorio de cita\nHola {{ $json.dueno }}, {{ $json.mascota }} tiene cita el {{ $json.inicio }} con {{ $json.veterinario }} (motivo: {{ $json.motivo }}).\nCita n.º {{ $json.cita_id }}. Si no puedes asistir, escríbenos \"cancelar la cita {{ $json.cita_id }}\" para liberar el horario.",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "651493fa-32a8-4d5a-9c85-67fd5d7ca094",
+      "name": "Enviar recordatorio",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        720,
+        0
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "REEMPLAZAR",
+          "name": "Telegram Patitas"
+        }
+      },
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select clinica.marcar_recordatorio_cita($1, 'enviado')",
+        "options": {
+          "queryReplacement": "={{ [ $('Citas por recordar').item.json.cita_id ] }}"
+        }
+      },
+      "id": "24715d0b-4e94-4db4-98c5-0e3042ac59f0",
+      "name": "Marcar enviado",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        960,
+        -60
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "REEMPLAZAR",
+          "name": "Supabase n8n_patitas"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select clinica.marcar_recordatorio_cita($1, 'fallido')",
+        "options": {
+          "queryReplacement": "={{ [ $('Citas por recordar').item.json.cita_id ] }}"
+        }
+      },
+      "id": "bad5517a-2b5d-44b3-8a5e-ebc080ae0f2e",
+      "name": "Marcar fallido",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        960,
+        100
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "REEMPLAZAR",
+          "name": "Supabase n8n_patitas"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select clinica.marcar_recordatorio_cita($1, 'sin_telegram')",
+        "options": {
+          "queryReplacement": "={{ [ $json.cita_id ] }}"
+        }
+      },
+      "id": "3d6bb65f-aa1d-4a37-8293-062fd6cc8928",
+      "name": "Marcar sin Telegram",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        720,
+        240
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "REEMPLAZAR",
+          "name": "Supabase n8n_patitas"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2
+    }
+  ],
+  "connections": {
+    "Cada hora": {
+      "main": [
+        [
+          {
+            "node": "Citas por recordar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Probar ahora": {
+      "main": [
+        [
+          {
+            "node": "Citas por recordar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Citas por recordar": {
+      "main": [
+        [
+          {
+            "node": "¿Tiene Telegram?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Tiene Telegram?": {
+      "main": [
+        [
+          {
+            "node": "Enviar recordatorio",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Marcar sin Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar recordatorio": {
+      "main": [
+        [
+          {
+            "node": "Marcar enviado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Marcar fallido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Bogota",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
